@@ -1,7 +1,7 @@
 **Extending Rails: Getting past the “one true way” sentiment, the fact is the Rails core team doesn’t stick to vanilla Rails, and (provided you have a need) neither should you.**
 ***
 
-A couple of things we are going to look at are the **Presenter Pattern**, **View Models** and **Modules**.
+A couple of things we are going to look at are the **Presenter Pattern**, **Modules**, **Thin Controllers** and **Thin Models**.
 
 ## Presenter Pattern
 
