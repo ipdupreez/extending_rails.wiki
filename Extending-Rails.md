@@ -3,8 +3,7 @@
 
 A couple of things we are going to look at are the **Presenter Pattern**, **View Models** and **Modules**.
 
-**Presenter Pattern**
-***
+## Presenter Pattern
 
 
 For those not familiar with the Presenter pattern, its a way to keep your view and controller logic as clean as possible by having a Ruby class serve as the interface between your model and the view/controller.
