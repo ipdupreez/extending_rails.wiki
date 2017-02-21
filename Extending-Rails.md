@@ -1,7 +1,7 @@
 **Extending Rails: Getting past the “one true way” sentiment, the fact is the Rails core team doesn’t stick to vanilla Rails, and (provided you have a need) neither should you.**
 ***
 
-A couple of things we are going to look at are ** Introducing the Presenter Pattern**, **Modules**, **Extracting value objects, service objects, form objects, query objects and policy objects from models** and **Introducing View Objects**.
+A couple of things we are going to look at are **Introducing the Presenter Pattern**, **Modules**, **Extracting value objects, service objects, form objects, query objects and policy objects from models** and **Introducing View Objects**.
 
 ## Presenter Pattern
 
@@ -15,3 +15,4 @@ Much like how ActiveModel::Serializers enable you to build a clean API and encap
 The simplest way to think of a presenter is as a simple class which has knowledge of both the view and the model.
 
 Its a create object orientated way of handling complex view logic.
+
