@@ -3,8 +3,8 @@
 
 A couple of things we are going to look at are: 
 * Introducing the Presenter Pattern
-* Modules
 * Extracting value objects, service objects, form objects, query objects and policy objects from models and introducing View Objects.
+* Modules
 
 ## Presenter Pattern
 
