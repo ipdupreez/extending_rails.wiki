@@ -17,5 +17,5 @@ Much like how ActiveModel::Serializers enable you to build a clean API and encap
 
 The simplest way to think of a presenter is as a simple class which has knowledge of both the view and the model.
 
-Its a create object orientated way of handling complex view logic.
+Its a great object orientated way of handling complex view logic.
 
