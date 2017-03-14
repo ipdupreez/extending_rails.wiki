@@ -3,7 +3,7 @@
 
 A couple of things we are going to look at are: 
 * Introducing the Presenter Pattern
-* Extracting value objects, service objects, form objects, query objects and policy objects from models and introducing View Objects.
+* Extracting value objects, service objects, form objects, query objects and policy objects from models and controllers and introducing View Objects.
 * Modules
 
 ## Presenter Pattern
@@ -19,3 +19,29 @@ The simplest way to think of a presenter is as a simple class which has knowledg
 
 Its a great object orientated way of handling complex view logic.
 
+##Value Objects
+
+
+A value object is a object whose equality is dependent on their value rather than an identity by official definition, an example for ruby core libraries of a value object is the Date class.
+
+In Rails these are greate when you have a attribute or small group of attributes that have logic associated with them.
+
+This is a example of a plain value object
+
+```ruby
+def self.watch_list(cost)
+    if cost = 1
+      'list 1'
+    elsif cost = 2
+      'list 2'
+    elsif cost = 3
+      'list 3'
+    elsif cost = 4
+      'list 4'
+    else
+      'none'
+    end
+end
+```
+
+Adding this to a model is an acceptable practice
