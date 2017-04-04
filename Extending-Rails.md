@@ -24,25 +24,23 @@ Its a great object orientated way of handling complex view logic.
 
 A value object is a object whose equality is dependent on their value rather than an identity by official definition, an example for ruby core libraries of a value object is the Date class.
 
-In Rails these are grate when you have a attribute or small group of attributes that have logic associated with them.
+In Rails these are great when you have a attribute or small group of attributes that have logic associated with them.
 
 This is a example of a plain value object
 
 ```ruby
-def self.watch_list(cost)
+def self.watch_list_name(watch_list_id)
     case cost
     when 1
-      'list 1'
+      'Cold'
     when 2
-      'list 2'
+      'Warm'
     when 3
-      'list 3'
-    when 4
-      'list 4'
+      'Freezing'
     else
       'none'
     end
 end
 ```
 
-Adding this to a model is an acceptable practice, but anything more than basic text fields and counters are candidates for Value Object extraction which we will get to a bit later on
+Adding this to a ActiveRecord Model is an acceptable practice, but anything more than basic text fields and counters are candidates for Value Object extraction which we will get to a bit later on
