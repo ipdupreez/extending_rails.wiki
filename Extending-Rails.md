@@ -112,4 +112,4 @@ User.authenticate(user_email, @user.password)
 @user.generate_token(:auth_token, SecureRandom.urlsafe_base64)
 ```
 
-But the problem with this is that these two methods are only extracted to the model but they fall under the *The action reaches across multiple models* as well seeing that we need to use the same code to authenticate customers on this system as well
+But the problem with this is that these two methods are only extracted to the model but they fall under the ** action reaches across multiple models** as well seeing that these are only backend user and we need to use the same code to authenticate customers using the customer portal on this system as well.
