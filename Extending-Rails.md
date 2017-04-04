@@ -101,3 +101,15 @@ def login
     end
   end
 ```
+
+Two examples of Service Objects here are:
+
+```ruby
+User.authenticate(user_email, @user.password)
+```
+
+```ruby
+@user.generate_token(:auth_token, SecureRandom.urlsafe_base64)
+```
+
+But the problem with this is that these two methods are only extracted to the model but they fall under the *The action reaches across multiple models* as well seeing that we need to use the same code to authenticate customers on this system as well
