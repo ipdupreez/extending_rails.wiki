@@ -64,7 +64,7 @@ Adding this to a ActiveRecord Model is an acceptable practice, but anything more
 
 Sometimes when creating actions in the controller it warrants for the creation of a service object instead of writing all of the functionality straight up in the controller.
 
-Criteria for service object extraction *(Curtesy of Bryan Helmkamp)* include when:
+Criteria for service object extraction and the rules I like to follow *(Curtesy of Bryan Helmkamp)* include when:
 
 * The action is complex.
 * The action reaches across multiple models.
