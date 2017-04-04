@@ -71,4 +71,4 @@ Criteria for service object extraction include when:
 * The action interacts with an external service.
 * The action is not a core concern of the underlying model.
 * There are multiple ways of performing the action.
-(curtesy of Bryan Helmkamp)
+*(Curtesy of Bryan Helmkamp)*
