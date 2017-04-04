@@ -59,3 +59,15 @@ def watch_list_name
 end
 ```
 Adding this to a ActiveRecord Model is an acceptable practice, but anything more than basic text fields and counters are candidates for Value Object extraction which we will get to a bit later on
+
+## Service Objects
+
+Sometimes when creating actions in the controller it warrants for the creation of a service object instead of writing all of the functionality straight up in the controller.
+
+Criteria for service object extraction include (curtesy of Bryan Helmkamp):
+
+* The action is complex.
+* The action reaches across multiple models.
+* The action interacts with an external service.
+* The action is not a core concern of the underlying model.
+* There are multiple ways of performing the action.
