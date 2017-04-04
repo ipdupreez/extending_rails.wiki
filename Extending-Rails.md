@@ -78,36 +78,12 @@ This is an example of an action that qualifies for Service Object Extraction whi
 def login
 
     @user = User.new(user_params)
-    @customer = Customer.new
-    @customer.email = @user.email
-    user_email = @user.email.nil? ? nil : @user.email.downcase
-    @customer.password = @user.password
-    customer_email = @customer.email.nil? ? nil : @customer.email.downcase
+    user_email = @user.email.downcase if @user.email.present?
     @user = User.authenticate(user_email, @user.password)
 
     if @user
-
       session[:user_id] = @user.id
-      session[:user_role_id] = @user.role_id
       session[:branch_id] = @user.branch_id
-      session[:customer_id] = nil
-      if @user.is_bulk
-        session[:user_bulk_mail] = @user.is_bulk
-      else
-        if @user.id == 1
-          session[:user_bulk_mail] = true
-        else
-          session[:user_bulk_mail] = @user.is_bulk
-        end
-      end
-
-      session[:user_is_hourly] = @user.is_hourly
-      session[:expire_minutes] = Role.where(id: @user.role_id).first.inactivity_minutes
-      session[:expires_at] = session[:expire_minutes].to_i.minutes.from_now
-
-      if @user.branch_id == 0
-        session[:branch_id] = cookies.permanent.signed[:branch]
-      end
 
       if params[:remember_me]
         @user.generate_token(:auth_token, SecureRandom.urlsafe_base64)
@@ -119,36 +95,9 @@ def login
       redirect_to :dashboard
 
     else
-      @customer = Customer.authenticate(@customer.password, customer_email)
-
-      if @customer
-        session[:customer_id] = @customer.id
-        session[:customer_login_count] = 0
-        session[:user_id] = nil
-        session[:user_bulk_mail] = nil
-        session[:user_is_hourly] = nil
-        session[:branch_id] = @customer.branch_id
-        session[:expire_minutes] = Role.where(id: 1).first.inactivity_minutes
-        session[:expires_at] = session[:expire_minutes].to_i.minutes.from_now
-
-        if params[:remember_me]
-          @customer.generate_token(:auth_token, SecureRandom.urlsafe_base64)
-          @customer.save
-          cookies.permanent.signed[:auth_token] = @customer.auth_token
-        end
-
-        audit_trail = AuditTrail.new
-        audit_trail.customer_id = @customer.id
-        audit_trail.description_for_non_fk_logs = 'Logged in to customer front-end.'
-        audit_trail.date_time = Time.now
-        audit_trail.save
-
-        redirect_to :dashboard
-      else
-        @loginfailed = true
-        @user = User.new(user_params)
-        render 'welcome/index', :layout => 'welcome'
-      end
+      @loginfailed = true
+      @user = User.new(user_params)
+      render 'welcome/index', :layout => 'welcome'
     end
   end
 ```
