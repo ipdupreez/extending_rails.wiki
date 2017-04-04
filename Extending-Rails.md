@@ -38,7 +38,7 @@ def self.watch_list_name(watch_list_id=nil)
     when 3
       'Freezing'
     else
-      'none'
+      'None'
     end
 end
 ```
