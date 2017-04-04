@@ -29,8 +29,8 @@ In Rails these are great when you have a attribute or small group of attributes 
 This is a example of a plain value object
 
 ```ruby
-def self.watch_list_name(watch_list_id)
-    case cost
+def self.watch_list_name(watch_list_id=nil)
+    case watch_list_id
     when 1
       'Cold'
     when 2
@@ -42,5 +42,20 @@ def self.watch_list_name(watch_list_id)
     end
 end
 ```
+OR
 
+```ruby
+def watch_list_name
+    case self.watch_list_id
+    when 1
+      'Cold'
+    when 2
+      'Warm'
+    when 3
+      'Freezing'
+    else
+      'None'
+    end
+end
+```
 Adding this to a ActiveRecord Model is an acceptable practice, but anything more than basic text fields and counters are candidates for Value Object extraction which we will get to a bit later on
