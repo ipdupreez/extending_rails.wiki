@@ -19,7 +19,7 @@ The simplest way to think of a presenter is as a simple class which has knowledg
 
 Its a great object orientated way of handling complex view logic.
 
-##Value Objects
+## Value Objects
 
 
 A value object is a object whose equality is dependent on their value rather than an identity by official definition, an example for ruby core libraries of a value object is the Date class.
