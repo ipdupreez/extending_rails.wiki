@@ -19,6 +19,20 @@ The simplest way to think of a presenter is as a simple class which has knowledg
 
 Its a great object orientated way of handling complex view logic.
 
+The first thing we need to do is to create a helper method in your application helper file. Some people prefer to add this to the application controller but and call the presenters in the directly out of the controller into a instance variable, but I prefer to to keep everything to do with the view together.
+
+*application_helper.rb*
+
+```ruby
+module ApplicationHelper
+  def present(model, presenter_class=nil)
+    klass = presenter_class || "#{model.class}Presenter".constantize
+    presenter = klass.new(model, self)
+    yield(presenter) if block_given?
+  end
+end
+```
+
 ## Value Objects
 
 
