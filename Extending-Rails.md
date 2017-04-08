@@ -33,6 +33,10 @@ module ApplicationHelper
 end
 ```
 
+What we are doing here is passing the model in or instance of a class into the method, the option parameter het are for when the name of the presenter needed is not named according to the class instance being passed in.
+
+If the the presenter_class parameter is not present we take the class name of the variable and prepend "Presenter" to it and then use inflection to constantize the string, which when the initialize and pass the instance of the class as well as the cope through
+
 ## Value Objects
 
 
