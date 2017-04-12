@@ -35,7 +35,34 @@ end
 
 What we are doing here is passing the model or instance of a class that we want to present into the method, the option parameter here is for when the name of the presenter needed, is not named according to the class instance being passed in.
 
-If the presenter_class parameter is not present we take the class name of the variable and apend "Presenter" to it and then use inflection to constantize the string, which we then initialize and pass the instance of the class as well as the scope through
+If the presenter_class parameter is not present we take the class name of the variable and apend "Presenter" to it and then use inflection to constantize the string, which we then initialize and pass the instance of the class as well as the view context through.
+
+The next thing we need to do is create a base presenter class for all the global methods we need for all presenters.
+
+```ruby
+class BasePresenter
+  def initialize(object, template)
+    @object = object
+    @template = template
+  end
+
+  def self.presents(name)
+    define_method(name) do
+      @object
+    end
+  end
+
+  def h
+    @template
+  end
+
+  def method_missing(*args, &block)
+    @template.send(*args, &block)
+  end
+end
+```
+What we are doing here is in the initialize we accept both the object (instance of a class) and the template (the view context).
+
 
 ## Value Objects
 
