@@ -70,6 +70,15 @@ Next is the ```h``` method, this basically just returns the view context, but we
 
 So what we do is we override the ```method_missing``` method so when its called it first tries to call the method from the view context instead of throwing an error and only if it can't find the method on the view context will it error out, thus removing the need for us to say ```h.link_to``` we can just call ```link_to``` and it will go and look for it on the view context.
 
+Okay so lets get started creating our persenter. The model we want to present is our ```User``` model. So let create a user presenter.
+
+*user_presenter.rb*
+
+```ruby
+class UserPresenter < BasePresenter
+
+end
+```
 
 ## Value Objects
 
