@@ -39,6 +39,7 @@ If the presenter_class parameter is not present we take the class name of the va
 
 The next thing we need to do is create a base presenter class for all the global methods we need for all presenters.
 
+*base_presenter.rb*
 ```ruby
 class BasePresenter
   def initialize(object, template)
