@@ -61,9 +61,9 @@ class BasePresenter
   end
 end
 ```
-What we are doing here is in the initialize we accept both the object (instance of a class) and the template (the view context).
+What we are doing here is in the ```initialize``` we accept both the object (instance of a class) and the template (the view context).
 
-Then we have the presents method which we will get to when actually creating the presenters, next is ```ruby h```, this basically just return the view context, but we don't wan't to prefix every link or helper we use in our presenter with ```ruby h```.
+Then we have the ```presents``` method which we will get to when actually creating the presenters, next is ```h```, this basically just return the view context, but we don't wan't to prepend every link or helper we use in our presenter with ```h```. So what we do is we override the ```method_missing``` method so when its called its first tries to call the method from the view context instead of throwing an error and only if it can't find the method on the view context will it error out, thus removing the need for us to prepend the ```h``` method to any helpers we call.
 
 
 ## Value Objects
