@@ -63,6 +63,8 @@ end
 ```
 What we are doing here is in the initialize we accept both the object (instance of a class) and the template (the view context).
 
+Then we have the presents method which we will get to when actually creating the presenters, next is ```ruby h```, this basically just return the view context, but we don't wan't to prefix every link or helper we use in our presenter with ```ruby h```.
+
 
 ## Value Objects
 
