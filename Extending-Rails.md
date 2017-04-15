@@ -83,6 +83,15 @@ end
 Now the first thing we need to do is add this line to our presenter: ```presents :user```.
 What this does is call the presents method on our base presenter which then adds a method called ```user``` to our base presenter which then returns the model / class instance object we passed through so that we don't need to call ```object``` each time we want to access a value of the model / class instance we passed through, but can call it by its name.
 
+*user_presenter.rb*
+```ruby
+class UserPresenter < BasePresenter
+presents: user
+
+end
+```
+
+
 ## Value Objects
 
 
