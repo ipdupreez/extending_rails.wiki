@@ -86,7 +86,7 @@ What this does is call the presents method on our base presenter which then adds
 *user_presenter.rb*
 ```ruby
 class UserPresenter < BasePresenter
-presents: user
+    presents: user
 
 end
 ```
