@@ -19,7 +19,9 @@ The simplest way to think of a presenter is as a simple class which has knowledg
 
 Its a great object orientated way of handling complex view logic.
 
-For views that don't have a large amount of view logic I would stil recommend just using a normal helper method, but for the scenario we are going to be looking at a presenter would be the better way to go.
+For views that don't have a large amount of view logic I would stil recommend just using a normal helper method, but for the scenario we are going to be looking at a presenter would be the better way to go. 
+
+Instead of cluttering up your view helper with a lot of methods and calling a lot of methods in your view, you can create a couple of basic helpers that you use in your presenter class and then only call your present helper in your view ones and assign it to a variable and then just calling the attributes from a single variable as you will see us doing a little bit later on.
 
 The first thing we need to do is to create a helper method in your application helper file. Some people prefer to add this to the application controller and call the presenters directly out of the controller into a instance variable, but I prefer to to keep everything to do with the view together.
 
@@ -88,9 +90,59 @@ What this does is call the presents method on our base presenter which then adds
 
 */app/presenters/user/invoice_presenter.rb*
 ```ruby
-class UserPresenter < BasePresenter
+class InvoicePresenter < BasePresenter
     presents :invoice
 
+end
+```
+
+Now what we need is for each invoice an edit, approve, void and download button, but these buttons must be displayed only when certain conditions are met.
+
+Sot lets add an ```invoice_actions``` method to our presenter.
+
+```ruby
+class InvoicePresenter < BasePresenter
+    presents :invoice
+
+    def invoice_actions
+
+    end
+end
+```
+
+But now we want to render buttons from our presenter but we don't want to write html in our presenter, so here is were out view helpers come in to play.
+
+Lets add a ```custom_button``` and ```fa_icon``` (font awesome icon) helper in our ```application_helper.rb``` file.
+
+*/app/helpers/application_helper.rb*
+
+```ruby
+module ApplicationHelper
+  def present(model, presenter_class=nil)
+    klass = presenter_class || "#{model.class}Presenter".constantize
+    presenter = klass.new(model, self)
+    yield(presenter) if block_given?
+  end
+
+  def custom_button(val='', options={})
+    if options.present?
+      attributes = []
+      options.keys.sort.each do |key|
+        attributes << "#{key}=\"#{options[key]}\""
+      end
+      "<button #{attributes.join(' ')} >#{val}</button>".html_safe
+    else
+      "<button>#{val}</button>".html_safe
+    end
+  end
+
+  def fa_icon(options)
+    attributes = []
+    options.keys.sort.each do |key|
+      attributes << "#{key}=\"#{options[key]}\""
+    end
+    "<i #{attributes.join(' ')} ></i>".html_safe
+  end
 end
 ```
 
