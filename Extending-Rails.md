@@ -21,7 +21,7 @@ Its a great object orientated way of handling complex view logic.
 
 The first thing we need to do is to create a helper method in your application helper file. Some people prefer to add this to the application controller and call the presenters directly out of the controller into a instance variable, but I prefer to to keep everything to do with the view together.
 
-*application_helper.rb*
+*/app/helpers/application_helper.rb*
 
 ```ruby
 module ApplicationHelper
@@ -39,7 +39,7 @@ If the presenter_class parameter is not present we take the class name of the va
 
 The next thing we need to do is create a base presenter class for all the global methods we need for all presenters.
 
-*base_presenter.rb*
+*/app/presenters/base_presenter.rb*
 ```ruby
 class BasePresenter
   def initialize(object, template)
@@ -72,7 +72,7 @@ So what we do is we override the ```method_missing``` method so when its called 
 
 Okay so lets get started creating our persenter. The model we want to present is our ```User``` model. So let create a user presenter.
 
-*user_presenter.rb*
+*/app/presenters/user/user_presenter.rb*
 
 ```ruby
 class UserPresenter < BasePresenter
@@ -81,9 +81,10 @@ end
 ```
 
 Now the first thing we need to do is add this line to our presenter: ```presents :user```.
+
 What this does is call the presents method on our base presenter which then adds a method called ```user``` to our base presenter which then returns the model / class instance object we passed through so that we don't need to call ```object``` each time we want to access a value of the model / class instance we passed through, but can call it by its name.
 
-*user_presenter.rb*
+*/app/presenters/user/user_presenter.rb*
 ```ruby
 class UserPresenter < BasePresenter
     presents: user
