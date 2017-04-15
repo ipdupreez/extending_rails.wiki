@@ -15,9 +15,11 @@ Another way to think of a Presenter in Rails is as a serializer for your Views.
 
 Much like how ActiveModel::Serializers enable you to build a clean API and encapsulate API logic within methods that are easily testable, Presenters keep your model-specific view logic in one class that you can test like you would any other Rails model.
 
-The simplest way to think of a presenter is as a simple class which has knowledge of both the view and the model.
+The simplest way to think of a presenter is as a simple class which has knowledge of both the view and the model, 
 
 Its a great object orientated way of handling complex view logic.
+
+For views that don't have a large amount of view logic I would stil recommend just using a normal helper method, but for the scenario we are going to be looking at a presenter would be the better way to go.
 
 The first thing we need to do is to create a helper method in your application helper file. Some people prefer to add this to the application controller and call the presenters directly out of the controller into a instance variable, but I prefer to to keep everything to do with the view together.
 
