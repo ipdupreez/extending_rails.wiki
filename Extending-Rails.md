@@ -19,10 +19,6 @@ The simplest way to think of a presenter is as a simple class which has knowledg
 
 Its a great object orientated way of handling complex view logic.
 
-For views that don't have a large amount of view logic I would stil recommend just using a normal helper method, but for the scenario we are going to be looking at a presenter would be the better way to go. 
-
-Instead of cluttering up your view helper with a lot of methods and calling a lot of methods in your view, you can create a couple of basic helpers that you use in your presenter class and then only call your present helper in your view ones and assign it to a variable and then just calling the attributes from a single variable as you will see us doing a little bit later on.
-
 The first thing we need to do is to create a helper method in your application helper file. Some people prefer to add this to the application controller and call the presenters directly out of the controller into a instance variable, but I prefer to to keep everything to do with the view together.
 
 */app/helpers/application_helper.rb*
@@ -146,6 +142,9 @@ module ApplicationHelper
 end
 ```
 
+These are just basic helpers to generate the html for buttons and font awesome icons according to the value and option passed into the method.
+
+So back to the helper
 
 ## Value Objects
 
