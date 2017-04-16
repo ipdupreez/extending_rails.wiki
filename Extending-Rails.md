@@ -152,11 +152,11 @@ class InvoicePresenter < BasePresenter
 
     def invoice_actions
         html = custom_button(fa_icon({class: 'ace-icon fa fa-eye bigger-120'}), {class: 'btn btn-xs btn-success', href: "/invoices/#{invoice.id}"})
-    unless invoice.is_void
-      unless invoice.approved
-        html += custom_button(fa_icon({class: 'ace-icon fa fa-pencil bigger-12'}), {class: 'btn btn-xs btn-info', href: "/invoices/#{invoice.id}/edit"})
-        html += custom_button('Approve', {class: 'btn btn-xs btn-success', href: "/invoices/#{invoice.id}/approve_single"})
-      end
+        unless invoice.is_void
+            unless invoice.approved
+            html += custom_button(fa_icon({class: 'ace-icon fa fa-pencil bigger-12'}), {class: 'btn btn-xs btn-info', href: "/invoices/#{invoice.id}/edit"})
+            html += custom_button('Approve', {class: 'btn btn-xs btn-success', href: "/invoices/#{invoice.id}/approve_single"})
+         end
       if invoice.bill_status.present?
         if invoice.bill_status != 'paid' || invoice.bill_status != 'withdrawn'
           if invoice.total.present? && invoice.outstanding.present?
