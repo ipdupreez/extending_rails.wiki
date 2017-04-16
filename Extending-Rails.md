@@ -33,9 +33,9 @@ module ApplicationHelper
 end
 ```
 
-What we are doing here is passing the model or instance of a class that we want to present into the method, the option parameter here is for when the name of the presenter needed, is not named according to the class instance being passed in.
+What we are doing here is passing the model (class) instance that we want to present into the method, the option parameter here is for when the name of the presenter needed, is not named according to the class instance being passed in.
 
-If the presenter_class parameter is not present we take the class name of the variable and apend "Presenter" to it and then use inflection to constantize the string, which we then initialize and pass the instance of the class as well as the view context through.
+If the presenter_class parameter is not present we take the class name of the variable and append "Presenter" to it and then we constantize the string, which we then initialize and pass the model (class) instance as well as the view context through.
 
 The next thing we need to do is create a base presenter class for all the global methods we need for all presenters.
 
@@ -62,11 +62,11 @@ class BasePresenter
   end
 end
 ```
-What we are doing here is in the ```initialize``` we accept both the object (instance of a class) and the template (the view context).
+What we are doing here is in the ```initialize``` we accept both the object (class instance) and the template (the view context).
 
 Then we have the ```presents``` method which we will get to when actually creating the presenters. 
 
-Next is the ```h``` method, this basically just returns the view context, but we don't wan't tocall every link or helper we use in our presenter by saying ```h.link_to```. 
+Next is the ```h``` method, this basically just returns the view context, but we don't wan't to call every link or helper we use in our presenter by saying ```h.link_to```. 
 
 So what we do is we override the ```method_missing``` method so when its called it first tries to call the method from the view context instead of throwing an error and only if it can't find the method on the view context will it error out, thus removing the need for us to say ```h.link_to``` we can just call ```link_to``` and it will go and look for it on the view context.
 
@@ -82,7 +82,7 @@ end
 
 Now the first thing we need to do is add this line to our presenter: ```presents :invoice```.
 
-What this does is call the presents method on our base presenter which then adds a method called ```invoice``` to our base presenter which then returns the model / class instance object we passed through so that we don't need to call ```object``` each time we want to access a value of the model / class instance we passed through, but can call it by its name.
+What this does is call the presents method on our base presenter which then adds a method called ```invoice``` to our base presenter which then returns the model (class) instance object we passed through so that we don't need to call ```object``` each time we want to access a attribute of the model (class) instance we passed through, but can call it by its name.
 
 */app/presenters/user/invoice_presenter.rb*
 ```ruby
@@ -106,7 +106,7 @@ class InvoicePresenter < BasePresenter
 end
 ```
 
-But now we want to render buttons from our presenter but we don't want to write html in our presenter, so here is were out view helpers come in to play.
+But now we want to render buttons from our presenter but we don't want to write html in our presenter, so here is were our view helpers come in to play.
 
 Lets add a ```custom_button``` and ```fa_icon``` (font awesome icon) helper in our ```application_helper.rb``` file.
 
