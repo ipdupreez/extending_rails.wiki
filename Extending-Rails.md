@@ -178,7 +178,7 @@ class InvoicePresenter < BasePresenter
           end
           html += link_to fa_icon({class: 'fa fa-download'}), :controller => 'invoices', :action => 'download', :id => invoice.id
         end
-    html.html_safe
+        html.html_safe
     end
 end
 ```
