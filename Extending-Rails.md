@@ -144,7 +144,45 @@ end
 
 These are just basic helpers to generate the html for buttons and font awesome icons according to the value and option passed into the method.
 
-So back to the helper
+So back to the helper. Let add the logic to our ```invoice_actions``` method.
+
+```ruby
+class InvoicePresenter < BasePresenter
+    presents :invoice
+
+    def invoice_actions
+        html = custom_button(fa_icon({class: 'ace-icon fa fa-eye bigger-120'}), {class: 'btn btn-xs btn-success', href: "/invoices/#{invoice.id}"})
+    unless invoice.is_void
+      unless invoice.approved
+        html += custom_button(fa_icon({class: 'ace-icon fa fa-pencil bigger-12'}), {class: 'btn btn-xs btn-info', href: "/invoices/#{invoice.id}/edit"})
+        html += custom_button('Approve', {class: 'btn btn-xs btn-success', href: "/invoices/#{invoice.id}/approve_single"})
+      end
+      if invoice.bill_status.present?
+        if invoice.bill_status != 'paid' || invoice.bill_status != 'withdrawn'
+          if invoice.total.present? && invoice.outstanding.present?
+            if invoice.total == invoice.outstanding
+              html += custom_button('Void', {class: 'btn btn-xs btn-danger delete-confirm', action: 'void', object: 'invoice', href: "/invoices/#{invoice.id}/void"})
+            end
+          else
+            html += custom_button('Void', {class: 'btn btn-xs btn-danger delete-confirm', action: 'void', object: 'invoice', href: "/invoices/#{invoice.id}/void"})
+          end
+        end
+      else
+        if invoice.total.present? && invoice.outstanding.present?
+          if invoice.total == invoice.outstanding
+            html += custom_button('Void', {class: 'btn btn-xs btn-danger delete-confirm', action: 'void', object: 'invoice', href: "/invoices/#{invoice.id}/void"})
+          end
+        else
+          html += custom_button('Void', {class: 'btn btn-xs btn-danger delete-confirm', action: 'void', object: 'invoice', href: "/invoices/#{invoice.id}/void"})
+        end
+      end
+      html += link_to fa_icon({class: 'fa fa-download'}), :controller => 'invoices', :action => 'download', :id => invoice.id
+    end
+    html.html_safe
+    end
+end
+```
+
 
 ## Value Objects
 
