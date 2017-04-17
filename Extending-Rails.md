@@ -72,7 +72,7 @@ So what we do is we override the ```method_missing``` method so when its called 
 
 Okay so lets get started creating our persenter. The model we want to present is our ```Invoice``` model. So let create a invoice presenter.
 
-*/app/presenters/user/invoice_presenter.rb*
+*/app/presenters/invoices/invoice_presenter.rb*
 
 ```ruby
 class InvoicePresenter < BasePresenter
@@ -84,7 +84,7 @@ Now the first thing we need to do is add this line to our presenter: ```presents
 
 What this does is call the presents method on our base presenter which then adds a method called ```invoice``` to our base presenter which then returns the model (class) instance object we passed through so that we don't need to call ```object``` each time we want to access a attribute of the model (class) instance we passed through, but can call it by its name.
 
-*/app/presenters/user/invoice_presenter.rb*
+*/app/presenters/invoices/invoice_presenter.rb*
 ```ruby
 class InvoicePresenter < BasePresenter
     presents :invoice
