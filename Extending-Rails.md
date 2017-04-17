@@ -144,7 +144,7 @@ end
 
 These are just basic helpers to generate the html for buttons and font awesome icons according to the value and option passed into the method.
 
-So back to the helper. Let add the logic to our ```invoice_actions``` method.
+So back to the presenter. Lets add the logic to our ```invoice_actions``` method.
 
 ```ruby
 class InvoicePresenter < BasePresenter
@@ -182,7 +182,9 @@ class InvoicePresenter < BasePresenter
     end
 end
 ```
+So you see what mess this could make if you do it in a view, especially if this isn't the only conditional block.
 
+But only moving a mess into another class isn't solving the issue. Lets brake this down some more.
 
 ## Value Objects
 
