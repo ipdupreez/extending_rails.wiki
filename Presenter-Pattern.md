@@ -166,7 +166,7 @@ So you see what mess this could make if you do it in a view, especially if this 
 
 But only moving a mess into another class isn't solving the issue. Lets brake this down some more. 
 
-So what we are going do is move each conditional statement and html element into its own method private method to brake the logic down a bit more, then we are going to replace the html element and conditional statement in the ```invoice_actions``` methods with the private methods we have creates and add a couple of extra methods we are going to need.
+So what we are going do is move each conditional statement and html element into its own private method to brake the logic down a bit more, then we are going to replace the html element and conditional statement in the ```invoice_actions``` methods with the private methods we have creates and add a couple of extra methods we are going to need.
 
 ```ruby
 class InvoicePresenter < BasePresenter
