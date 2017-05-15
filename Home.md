@@ -1,19 +1,26 @@
 **Extending Rails: Getting past the “one true way” sentiment, the fact is the Rails core team doesn’t stick to vanilla Rails, and (provided you have a need) neither should you.**
 ***
 
-So one of the biggest issues with large ruby on rails applications is the large code base. 
+One of the biggest issues we face with large scale ruby on rails applications is the code base.
 
-The "Rails Way" would have a couple of instance variable in the controller that get populated by calls to the model and in turn the model should have all the value objects, service objects, form objects, query objects and policy objects.
+The fact is, if you keep to the "Rails Way" the code files and directories just become unmanageable. 
 
-But the problem with that is it keeps your controllers skinny and your models fat and in time they get fatter and fatter until they also become unmanageable. Usually the next logical step is to start creating classes for some of the logic and then just dumping these classes into a classes directory. Now these classes can be kept small, which seems fine, but given enough time and development this classes directory is also going to become to big and unmanageable.
+The "Rails Way" would have a couple of instance variable in the controller action that get populated by calls to the model and in turn the model should have all the value objects, service objects, form objects, query objects and policy objects.
+
+The problem with that is, yes it keeps your controllers skinny and your models fat, but in time the models get fatter and fatter until they also become unmanageable. 
+
+Usually the next logical step is to start creating classes for some of the logic and then just dumping these classes into a classes directory. 
+
+These classes can be kept small, which seems fine, but given enough time and development your classes directory is also going to become to big and unmanageable.
 
 Same counts for view logic and view helpers, if you try to keep the logic out of the views the helpers just keep on getting bigger and bigger.
 
-So the solution is extending rails, but first you should get past the “one true way” sentiment, the fact is the Rails core team doesn’t stick to vanilla Rails, and (provided you have a need) neither should you.
+The solution is extending rails. 
 
-In the following articles we are going to be looking into ways to keep class size balanced and split into view objects by object extraction out of models and presenters to keep those view helpers in check and view logic in ruby classes.
+But first, you should get past the “one true way” sentiment, the fact is the Rails core team doesn’t stick to vanilla Rails, and (provided you have a need) neither should you.
 
-A couple of things we are going to look at are: 
-* Introducing the Presenter Pattern
-* Extracting value objects, service objects, form objects, query objects and policy objects from models and controllers and introducing View Objects.
-* Modules
+In the following articles we are going to be looking into 
+
+1. Presenters to keep those view helpers in check and view logic in ruby classes 
+2. Ways to keep class size balanced and split into view objects by object extraction out of models.
+3. Modules for those truly generic classes
