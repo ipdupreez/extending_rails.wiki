@@ -1,7 +1,9 @@
 ## Presenter Pattern
 
 
-For those not familiar with the Presenter pattern, its a way to keep your view and controller logic as clean as possible by having a Ruby class serve as the interface between your model and the view/controller.
+For those not familiar with the Presenter pattern.
+
+> The Presenter pattern its a way to keep your view and controller logic as clean as possible by having a Ruby class serve as the interface between your model and the view/controller.
 
 Another way to think of a Presenter in Rails is as a serializer for your Views. 
 
