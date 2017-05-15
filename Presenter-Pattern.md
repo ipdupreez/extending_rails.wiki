@@ -7,9 +7,9 @@ For those not familiar with the Presenter pattern.
 
 Another way to think of a Presenter in Rails is as a serializer for your Views. 
 
-Much like how ActiveModel::Serializers enable you to build a clean API and encapsulate API logic within methods that are easily testable, Presenters keep your model-specific view logic in one class that you can test like you would any other Rails model.
+Much like how ActiveModel::Serializers enable you to build a clean API and encapsulate API logic within methods that are easily testable, presenters keep your model-specific view logic in one class that you can test like you would any other Rails model.
 
-The simplest way to think of a presenter is as a simple class which has knowledge of both the view and the model, 
+The simplest way to think of a presenter is as a simple class which has knowledge of both the view and the model. 
 
 Its a great object orientated way of handling complex view logic.
 
@@ -27,9 +27,15 @@ module ApplicationHelper
 end
 ```
 
-What we are doing here is passing the model (class) instance that we want to present into the method, the option parameter here is for when the name of the presenter needed, is not named according to the class instance being passed in.
+If we look at the declaration of the method what we are doing here is firstly accepting a model (class) instance that we want to present, secondly we accept an optional parameter called presenter_class.
 
-If the presenter_class parameter is not present we take the class name of the variable and append "Presenter" to it and then we constantize the string, which we then initialize and pass the model (class) instance as well as the view context through.
+If the presenter_class parameter is not present we take the class name of the variable and append "Presenter" to it and then we constantize the string.
+
+the local variable `klass` we have is now a constant with the same value as the name of the presenter we are going to be using.
+
+Now we can call `.initialize` on the variable to create new instance of the presenter and then pass the model (class) instance as well as the view context into it.
+
+You will see how we implement this a bit later on.
 
 The next thing we need to do is create a base presenter class for all the global methods we need for all presenters.
 
