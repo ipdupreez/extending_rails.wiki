@@ -62,9 +62,11 @@ class BasePresenter
   end
 end
 ```
-What we are doing here is in the ```initialize``` we accept both the object (class instance) and the template (the view context).
+Our first method is our constructor ```initialize``` where we accept both the object which is a class instance and the template which is the view context that we pass in from our present helper we created earlier on in our application helper.
 
-Then we have the ```presents``` method which we will get to when actually creating the presenters. 
+We then just assign the parameter values to two instance variable named `@object` the class instance and `@template` the view context so that we can access them in other methods.
+
+Then we have a class method called ```presents``` that we will be using later on, this accepts a string name that we pass into ```define_method``` which creates a dynamic method with the same name as the string value we passed in to it and return the class instance a.k.a `@object`
 
 Next is the ```h``` method, this basically just returns the view context, but we don't wan't to call every link or helper we use in our presenter by saying ```h.link_to```. 
 
