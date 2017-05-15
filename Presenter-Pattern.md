@@ -66,11 +66,11 @@ Our first method is our constructor ```initialize``` where we accept both the ob
 
 We then just assign the parameter values to two instance variable named `@object` the class instance and `@template` the view context so that we can access them in other methods.
 
-Then we have a class method called ```presents``` that we will be using later on, this accepts a string name that we pass into ```define_method``` which creates a dynamic method with the same name as the string value we passed in to it and return the class instance a.k.a `@object`
+Then we have a class method called ```presents``` that we will be using later on, this accepts a string name that we pass into ```define_method``` which creates a dynamic method with the same name as the string value we passed in to it and returns the class instance a.k.a `@object`
 
-Next is the ```h``` method, this basically just returns the view context, but we don't wan't to call every link or helper we use in our presenter by saying ```h.link_to```. 
+Next is the ```h``` method, this basically just returns the view context so that we are able to call view helpers like `link_to` in the presenter, but we don't wan't to call every link or helper we use in our presenter by saying i.e. ```h.link_to``` which brings us to our final method `method_missing`. 
 
-So what we do is we override the ```method_missing``` method so when its called it first tries to call the method from the view context instead of throwing an error and only if it can't find the method on the view context will it error out, thus removing the need for us to say ```h.link_to``` we can just call ```link_to``` and it will go and look for it on the view context.
+So what we do with ```method_missing``` is we override the default `method_missing` for the class so that when it cant find a method on our base presenter it will firs call `@template.send(*args, &block)` which will first try to find the method on the view context instead of throwing an error and only if it can't find the method on the view context will it throw an error, thus removing the need for us to say ```h.link_to``` to be able to access a view helper, instead we can just call ```link_to``` and it will go and look for it on the view context.
 
 Okay so lets get started creating our persenter. The model we want to present is our ```Invoice``` model. So let create a invoice presenter.
 
