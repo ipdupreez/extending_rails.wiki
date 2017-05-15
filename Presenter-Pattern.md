@@ -33,7 +33,7 @@ If the presenter_class parameter is not present we take the class name of the va
 
 the local variable `klass` we have is now a constant with the same value as the name of the presenter we are going to be using.
 
-Now we can call `.initialize` on the variable to create new instance of the presenter and then pass the model (class) instance as well as the view context into it.
+Now we can call `.new` on the variable to create new instance of the presenter and then pass the model (class) instance as well as the view context into it.
 
 You will see how we implement this a bit later on.
 
