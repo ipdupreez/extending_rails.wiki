@@ -15,7 +15,9 @@ These classes can be kept small, which seems fine, but given enough time and dev
 
 Same counts for view logic and view helpers, if you try to keep the logic out of the views the helpers just keep on getting bigger and bigger.
 
-The solution is extending rails. 
+No to you maybe this doesn't sound that big of an issue but when you have an application that has 38 controllers that reach from 1000 to 6000 lines of code, 120 models that reach 100 to 2000 lines of code, views that reach 1000 lines it starts getting hectic, then you think about abstracting.
+
+So on that note the only solution it seems is to extend rails. 
 
 But first, you should get past the “one true way” sentiment, the fact is the Rails core team doesn’t stick to vanilla Rails, and (provided you have a need) neither should you.
 
