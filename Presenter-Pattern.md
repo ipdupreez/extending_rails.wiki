@@ -64,7 +64,7 @@ end
 ```
 Our first method is our constructor ```initialize``` where we accept both the object which is a class instance and the template which is the view context that we pass in from our present helper we created earlier on in our application helper.
 
-We then just assign the parameter values to two instance variable named `@object` the class instance and `@template` the view context so that we can access them in other methods.
+We then just assign the parameter values to two instance variables named `@object` the class instance and `@template` the view context so that we can access them in other methods.
 
 Then we have a class method called ```presents``` that we will be using later on, this accepts a string name that we pass into ```define_method``` which creates a dynamic method with the same name as the string value we passed in to it and returns the class instance a.k.a `@object`
 
@@ -72,7 +72,9 @@ Next is the ```h``` method, this basically just returns the view context so that
 
 So what we do with ```method_missing``` is we override the default `method_missing` for the class so that when it cant find a method on our base presenter it will firs call `@template.send(*args, &block)` which will first try to find the method on the view context instead of throwing an error and only if it can't find the method on the view context will it throw an error, thus removing the need for us to say ```h.link_to``` to be able to access a view helper, instead we can just call ```link_to``` and it will go and look for it on the view context.
 
-Okay so lets get started creating our persenter. The model we want to present is our ```Invoice``` model. So let create a invoice presenter.
+Okay so lets get started creating our persenter. 
+
+The model we want to present is our ```Invoice``` model. So let create a invoice presenter.
 
 */app/presenters/invoices/invoice_presenter.rb*
 
@@ -81,10 +83,9 @@ class InvoicePresenter < BasePresenter
 
 end
 ```
+So above we can see our class `InvoicePresenter` that inherits our `BasePresenter` class that we just created.
 
-Now the first thing we need to do is add this line to our presenter: ```presents :invoice```.
-
-What this does is call the presents method on our base presenter which then adds a method called ```invoice``` to our base presenter which then returns the model (class) instance object we passed through so that we don't need to call ```object``` each time we want to access a attribute of the model (class) instance we passed through, but can call it by its name.
+So first let us add this line to our presenter: ```presents :invoice```.
 
 */app/presenters/invoices/invoice_presenter.rb*
 ```ruby
@@ -94,9 +95,11 @@ class InvoicePresenter < BasePresenter
 end
 ```
 
-Now what we need is for each invoice an edit, approve, void and download button, but these buttons must be displayed only when certain conditions are met.
+What this does is call the presents method on our base presenter that then adds the dynamic method `invoice` to our base presenter that returns the class instance and removes the need for user to keep on using the `@object` variable and replaces it with `invoice.what_ever_attribute`
 
-Sot lets add an ```invoice_actions``` method to our presenter.
+So one of the requirements for our invoice screen is a cell in our invoices table with 4 buttons edit, approve, void and download, but these buttons must be displayed only when certain conditions are met.
+
+So lets add an ```invoice_actions``` method to our presenter.
 
 ```ruby
 class InvoicePresenter < BasePresenter
@@ -108,7 +111,7 @@ class InvoicePresenter < BasePresenter
 end
 ```
 
-But now we want to render buttons from our presenter but we don't want to write html in our presenter, so here is were our view helpers come in to play.
+What we want to do is have our `invoice_actions` render buttons from our presenter, but we don't want to write actual html as string in our presenter, so here is were our view helpers come in to play.
 
 Lets add a ```custom_button``` and ```fa_icon``` (font awesome icon) helper in our ```application_helper.rb``` file.
 
