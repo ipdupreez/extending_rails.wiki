@@ -21,6 +21,6 @@ But first, you should get past the “one true way” sentiment, the fact is the
 
 In the following articles we are going to be looking into 
 
-1. Presenters to keep those view helpers in check and view logic in ruby classes 
+1. Presenters to keep those view helpers in check and the view logic in ruby classes 
 2. Ways to keep class size balanced and split into view objects by object extraction out of models.
 3. Modules for those truly generic classes
