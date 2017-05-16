@@ -179,11 +179,22 @@ class InvoicePresenter < BasePresenter
     end
 end
 ```
-So you see what mess this could make if you do it in a view, especially if this isn't the only conditional block.
+Looking at the the above code block, you can see what mess this could create putting it in an erb file, but only moving a mess from a view into a class isn't solving the issue. Lets brake this down some more. 
 
-But only moving a mess into another class isn't solving the issue. Lets brake this down some more. 
+What we are going do is move each conditional statement and html element into its own private method to brake the logic down a bit more, then we are going to replace the html element and conditional statement in the ```invoice_actions``` methods with the private methods we have creates and add a couple of extra methods we are going to need.
 
-So what we are going do is move each conditional statement and html element into its own private method to brake the logic down a bit more, then we are going to replace the html element and conditional statement in the ```invoice_actions``` methods with the private methods we have creates and add a couple of extra methods we are going to need.
+First we are going to need to add an attribute with which we are going to be building out html.
+
+```ruby
+class InvoicePresenter < BasePresenter
+  presents :invoice
+  class << self
+    attr_accessor :invoice_actions_html
+  end
+end
+```
+
+All we are doing here is creating a static class method that we can access with the instance variable @invoice_actions_html anywhere in our class.
 
 ```ruby
 class InvoicePresenter < BasePresenter
