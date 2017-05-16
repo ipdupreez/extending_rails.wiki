@@ -147,7 +147,11 @@ module ApplicationHelper
 end
 ```
 
-These are just basic helpers to generate the html for buttons and font awesome icons according to the value and option passed into the method.
+Looking at the `custom_button' method we accept a val parameter which is just the text of the button and an optional options parameter which is a hash of the html properties / attributes you want to add to the button.
+
+When this method is call it first checks whether the options parameter is present if not it just renders a button with the val parameter as the text. If the options parameter is present we first create an attributes array then we loop through the keys of the options hash to build the html property / attribute and push it into our attributes array.
+
+When this is done we merge the attributes array into a string and interpolate it into the open tag op the button as our properties / attributes and then we interpolate the val as the text of the button and then render the button
 
 So back to the presenter. Lets add the logic to our ```invoice_actions``` method.
 
