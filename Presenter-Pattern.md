@@ -196,6 +196,70 @@ end
 
 All we are doing here is creating a static class method that we can access with the instance variable @invoice_actions_html anywhere in our class.
 
+Now let create a private method we can use to build the html object using the invoices_actions_html attribute.
+
+```ruby
+  private
+
+  def invoice_actions_h(html)
+    if @invoice_actions_html.present?
+      @invoice_actions_html += html
+    else
+      @invoice_actions_html = ''
+      @invoice_actions_html += html
+    end
+  end
+```
+What we do here is just accept an html parameter which will just be the string for an html element.
+
+Now lets brake down our `invoice_actions` method's logic. Each button and boolean statement in its own method.
+
+```ruby
+  def invoice_actions_html
+    @invoice_actions_html.html_safe if @invoice_actions_html.present?
+  end
+
+  def view_button
+    custom_button(fa_icon({class: 'ace-icon fa fa-eye bigger-120'}), {class: 'btn btn-xs btn-success'})
+  end
+
+  def edit_button
+    custom_button(fa_icon({class: 'ace-icon fa fa-pencil bigger-12'}), {class: 'btn btn-xs btn-info'})
+  end
+
+  def approve_button
+    custom_button('Approve', {class: 'btn btn-xs btn-success'})
+  end
+
+  def void_button
+    custom_button('Void', {class: 'btn btn-xs btn-danger delete-confirm', action: 'void', object: 'invoice'})
+  end
+
+  def download_link
+    link_to fa_icon({class: 'fa fa-download'})
+  end
+
+  def void
+    invoice.is_void
+  end
+
+  def approved
+    invoice.approved
+  end
+
+  def total_and_outstanding
+    invoice.total.present? && invoice.outstanding.present?
+  end
+
+  def total_equals_outstanding
+    invoice.total == invoice.outstanding
+  end
+
+  def yes_no(var)
+    var ? 'Yes' : 'No'
+  end
+```
+
 ```ruby
 class InvoicePresenter < BasePresenter
   presents :invoice
