@@ -215,6 +215,7 @@ What we do here is just accept an html parameter which will just be the string f
 Now lets brake down our `invoice_actions` method's logic. Each button and boolean statement in its own method.
 
 ```ruby
+  private
   def invoice_actions_html
     @invoice_actions_html.html_safe if @invoice_actions_html.present?
   end
@@ -259,6 +260,7 @@ Now lets brake down our `invoice_actions` method's logic. Each button and boolea
     var ? 'Yes' : 'No'
   end
 ```
+Looking at these methods above all they are doing is either returning the a html object or returning a boolean according to a statement presented except for the first one `invoice_actions_html` which returns the entire `invoice_actions` html object and the last one `yes_no` that accepts a boolean and return `yes` for `true` and `no` for `false`
 
 ```ruby
 class InvoicePresenter < BasePresenter
