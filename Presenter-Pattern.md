@@ -215,7 +215,6 @@ What we do here is just accept an html parameter which will just be the string f
 Now lets brake down our `invoice_actions` method's logic. Each button and boolean statement in its own method.
 
 ```ruby
-  private
   def invoice_actions_html
     @invoice_actions_html.html_safe if @invoice_actions_html.present?
   end
@@ -261,6 +260,70 @@ Now lets brake down our `invoice_actions` method's logic. Each button and boolea
   end
 ```
 Looking at these methods above all they are doing is either returning the a html object or returning a boolean according to a statement presented except for the first one `invoice_actions_html` which returns the entire `invoice_actions` html object and the last one `yes_no` that accepts a boolean and return `yes` for `true` and `no` for `false`
+
+Lets now implement these private methods in our `invoice_actions` method.
+
+```ruby
+
+  def invoice_actions
+    invoice_actions_h(view_button)
+    unless void
+      unless approved
+        invoice_actions_h(edit_button)
+        invoice_actions_h(approve_button)
+      end
+      if total_and_outstanding
+        if total_equals_outstanding
+          invoice_actions_h(void_button)
+        end
+      else
+        invoice_actions_h(void_button)
+      end
+      invoice_actions_h(download_link)
+    end
+    invoice_actions_html
+  end
+```
+As you now can see we are using our statement methods that return those booleans for the conditional logic in our action and using `invoice_actions_h` to build our html object by passing our private html methods into it and then returning our `invoice_actions_html` object.
+
+But we need to display some other attributes of the invoice in our view as well, so lets add them to our presenter.
+
+```ruby
+  def total
+    number_with_precision(invoice.total, precision: 2)
+  end
+
+  def vat_total
+    number_with_precision(invoice.vat_total, precision: 2)
+  end
+
+  def sub_total
+    number_with_precision(invoice.sub_total, precision: 2)
+  end
+
+  def outstanding
+    number_with_precision(invoice.outstanding, precision: 2)
+  end
+
+  def is_approved
+    yes_no(approved)
+  end
+
+  def is_sent
+    yes_no(invoice.sent)
+  end
+
+  def is_void
+    yes_no(void)
+  end
+
+  def is_paid
+    yes_no(invoice.paid)
+  end
+```
+Here you can see us using the `yes_no` private method as wel as `number_with_precision` which is a stander view helper in rails.
+
+Now we have a completed presenter:
 
 ```ruby
 class InvoicePresenter < BasePresenter
