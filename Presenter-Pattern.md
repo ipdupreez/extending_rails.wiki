@@ -259,7 +259,7 @@ Now lets brake down our `invoice_actions` method's logic. Each button and boolea
     var ? 'Yes' : 'No'
   end
 ```
-Looking at these methods above all they are doing is either returning the a html object or returning a boolean according to a statement presented except for the first one `invoice_actions_html` which returns the entire `invoice_actions` html object and the last one `yes_no` that accepts a boolean and return `yes` for `true` and `no` for `false`
+Looking at these methods above all they are doing is either returning the a html object or returning a boolean according to a statement presented except for the first one `invoice_actions_html` which returns the entire `invoice_actions` html object and the last one `yes_no` that accepts a boolean and returns `yes` for `true` and `no` for `false`
 
 Lets now implement these private methods in our `invoice_actions` method.
 
