@@ -501,3 +501,5 @@ So now lets look at the view, we are just going to create a view with a table th
     } );
 </script>
 ```
+
+Here you can see we are looping through `@invoices` and creating a table row for each one, then we pass our `invoice` object into our `present` helper we created in our action helper as the class instance and then we are able to call the methods we created on our presenter as well as still be able to access methods directly on our invoice.
