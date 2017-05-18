@@ -191,6 +191,10 @@ class InvoicePresenter < BasePresenter
   class << self
     attr_accessor :invoice_actions_html
   end
+
+  def invoice_actions
+
+  end
 end
 ```
 
